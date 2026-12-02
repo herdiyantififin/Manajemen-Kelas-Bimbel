@@ -1,0 +1,134 @@
+<?php 
+// panggil file yang dibutuhkan
+require_once '../session.php';
+require_once '../koneksi.php';
+require_once '../functions.php';
+
+if (!isset($_SESSION['auth'])) {
+    set_flash_message('gagal', 'Anda harus login dulu!');
+    header('Location: login.php');
+    exit;
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $nama_peserta = $_POST['nama_peserta'];
+    $alamat = $_POST['alamat'];
+    $tanggal_lahir = $_POST['tanggal_lahir'];
+    $jenis_kelamin = $_POST['jenis_kelamin'];
+    $email = $_POST['email'];
+    $telepon = $_POST['telepon'];
+
+    // Persiapkan statement untuk memanggil stored procedure
+    $stmt = mysqli_prepare($koneksi, "CALL sp_tambah_peserta(?, ?, ?, ?, ?, ?, @status)");
+
+    // Bind parameter ke statement
+    mysqli_stmt_bind_param($stmt, 'ssssss', $nama_peserta, $alamat, $tanggal_lahir, $jenis_kelamin, $email, $telepon);
+
+    // Eksekusi statement
+    mysqli_stmt_execute($stmt);
+
+    // Ambil nilai output dari stored procedure
+    $result = mysqli_query($koneksi, "SELECT @status");
+    $row = mysqli_fetch_assoc($result);
+    $status = $row['@status'];
+
+    // Periksa nilai status dan berikan umpan balik kepada pengguna
+    if ($status === 'Peserta berhasil ditambahkan') {
+        set_flash_message('sukses', $status);
+        header('Location: index.php');
+        exit;
+    } else {
+        set_flash_message('gagal', $status);
+        header('Location: tambah.php');
+        exit;
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="">
+  <meta name="author" content="">
+  <title><?= $_SESSION['app_name'] ?> - Tambah Peserta</title>
+  <link href="../_template/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+  <link href="../_template/css/sb-admin-2.min.css" rel="stylesheet">
+</head>
+<body id="page-top">
+  <div id="wrapper">
+    <?php require_once '../_sidebar.php'; ?>
+    <div id="content-wrapper" class="d-flex flex-column">
+      <div id="content">
+        <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+          <?php require_once '../_topnav.php'; ?>
+        </nav>
+        <div class="container-fluid">
+          <div class="clearfix">
+            <h1 class="h3 mb-4 text-gray-800 float-left">Tambah Peserta</h1>
+            <a href="index.php" class="btn btn-secondary btn-sm float-right"><i class="fas fa-arrow-left"></i> Kembali</a>
+          </div>
+          <hr>
+          <?php if (check_flash_message('gagal')): ?>
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+              <?php get_flash_message() ?>
+              <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+          <?php endif ?>
+          <div class="card">
+            <div class="card-header">Form Tambah Peserta</div>
+            <div class="card-body">
+              <form action="" method="POST">
+                <div class="form-group">
+                  <label for="nama_peserta">Nama Peserta</label>
+                  <input type="text" class="form-control" id="nama_peserta" name="nama_peserta" required>
+                </div>
+                <div class="form-group">
+                  <label for="alamat">Alamat</label>
+                  <input type="text" class="form-control" id="alamat" name="alamat" required>
+                </div>
+                <div class="form-group">
+                  <label for="tanggal_lahir">Tanggal Lahir</label>
+                  <input type="date" class="form-control" id="tanggal_lahir" name="tanggal_lahir" required>
+                </div>
+                <div class="form-group">
+                  <label for="jenis_kelamin">Jenis Kelamin</label>
+                  <select class="form-control" id="jenis_kelamin" name="jenis_kelamin" required>
+                    <option value="Laki-laki">Laki-laki</option>
+                    <option value="Perempuan">Perempuan</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="email">Email</label>
+                  <input type="email" class="form-control" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                  <label for="telepon">Telepon</label>
+                  <input type="text" class="form-control" id="telepon" name="telepon" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Tambah</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="sticky-footer bg-white">
+        <div class="container my-auto">
+          <div class="copyright text-center my-auto">
+            <span>Copyright &copy; Fakhrul Fanani Nugroho</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+  <script src="../_template/vendor/jquery/jquery.min.js"></script>
+  <script src="../_template/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../_template/vendor/jquery-easing/jquery.easing.min.js"></script>
+  <script src="../_template/js/sb-admin-2.min.js"></script>
+</body>
+</html>
