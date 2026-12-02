@@ -1,53 +1,59 @@
-# Sistem Pengelolaan Kelas Menggunakan PHP dan MySQL
+# Sistem Informasi Manajemen Kelas Bimbingan Belajar
 
-### Kenapa saya membuat aplikasi ini?
+## Deskripsi Proyek
 
-Ini merupakan aplikasi pertama yang akan saya jadikan sebagai portfolio. Sebenarnya saya sudah banyak membuat banyak aplikasi berbasi web, namun saya lupa membackupnya. Jadi saya harus mengulang lagi dari awal demi portfolio. Selain sebagai portfolio, contoh aplikasi ini juga bisa saya jadikan sebagai latihan untuk mengasah skill koding saya.
+Proyek ini merupakan aplikasi web untuk membantu pengelolaan kegiatan operasional lembaga bimbingan belajar (bimbel). Aplikasi dikembangkan sebagai tugas mata kuliah Sistem Manajemen Basis Data pada Program Studi Sistem Informasi.
 
-### Untuk siapa sih aplikasi ini?
+Sistem ini mengintegrasikan berbagai data bimbel, mulai dari data pengajar, siswa, paket kelas, jadwal pembelajaran, hingga transaksi ke dalam database yang saling terhubung.
 
-Untuk kalian semua yang mau belajar atau yang butuh inspirasi tentang aplikasi berbasis web terutama yang menggunakan PHP dan MySQL.
+Aplikasi dikembangkan menggunakan PHP, HTML, CSS, Bootstrap, JavaScript, dan MySQL.
 
-### Boleh ga memodifikasi aplikasi ini?
+## Fitur Aplikasi
 
-Jawabanya adalah **sangat sangat boleh!** Tapi ingat tetap sertakan siapa yang membuat aplikasi ini. 
+- **Manajemen Data Pengajar:** Mengelola informasi dan data pengajar.
+- **Manajemen Data Siswa:** Menambahkan, melihat, mengubah, dan menghapus data siswa.
+- **Manajemen Paket Bimbel:** Mengelola paket bimbingan belajar yang ditawarkan.
+- **Manajemen Kelas:** Melihat informasi kelas dan jumlah siswa yang terdaftar pada setiap paket kelas.
+- **Manajemen Jadwal:** Mengelola jadwal pembelajaran serta melihat jadwal mengajar setiap pengajar.
+- **Manajemen Transaksi:** Mengelola dan memantau transaksi yang masuk.
+- **Manajemen Akun:** Mengelola akun pengguna untuk mengakses sistem.
 
-### Kalo di jual boleh ga?
+## Implementasi Basis Data
 
-**Dilarang Keras!** Karena ini aplikasi bener bener gratis dan bebas bagi siapapun yang menggunakan dan ingin memodifikasinya.
+Proyek ini menerapkan konsep Sistem Manajemen Basis Data melalui pengelolaan data yang saling berelasi menggunakan MySQL.
 
-### Fiturnya apa saja sih?
-Untuk fiturnya masih sangas sederhana, contohnya sebagai berikut
-1. **Modul Authentikasi**
-   
-   Di modul ini saya membuat fitur untuk register, login dan logout.
-   
-2. **Modul Data Siswa**
-   
-   Di modul ini saya membuat fitur untuk melihat, menambah, mengubah dan menghapus data siswa.
-   
-3. **Modul Data Inventori**
+Beberapa konsep dan fitur database yang diterapkan meliputi:
 
-   Di modul ini saya membuat fitur untuk melihat, menambah, mengubah dan menghapus data inventori.
-   
-4. **Modul Mata Pelajaran**
+- **CRUD (Create, Read, Update, Delete):** Pengelolaan data melalui operasi tambah, tampil, ubah, dan hapus.
+- **SQL JOIN:** Menggabungkan data dari beberapa tabel untuk menampilkan informasi terkait, seperti jadwal pengajar, data kelas, dan siswa.
+- **SQL Trigger:** Mengotomatisasi proses tertentu pada database berdasarkan operasi yang dilakukan.
+- **SQL Query:** Mengolah dan menampilkan informasi berdasarkan kebutuhan sistem.
+- **Looping:** Mengelola dan menampilkan kumpulan data secara dinamis pada halaman web.
 
-   Di modul ini saya membuat fitur untuk melihat, menambah, mengubah dan menghapus data mata pelajaran.
+## Teknologi yang Digunakan
 
-5. **Modul Manajemen Akun**
+- HTML
+- CSS
+- PHP
+- JavaScript
+- Bootstrap
+- MySQL
 
-   Di modul ini saya hanya membuat fitur untuk melihat dan menghapus akun.
+## Cara Menjalankan Aplikasi
 
-### Instalasi & Konfigurasi
+1. Clone repository ini atau unduh source code.
+2. Pindahkan folder proyek ke direktori `htdocs` pada XAMPP.
+3. Jalankan Apache dan MySQL melalui XAMPP Control Panel.
+4. Buka phpMyAdmin melalui `http://localhost/phpmyadmin`.
+5. Buat database sesuai nama yang digunakan pada konfigurasi koneksi.
+6. Import file database `.sql` yang tersedia pada repository.
+7. Sesuaikan konfigurasi koneksi database pada file PHP.
+8. Buka aplikasi melalui browser:
 
-Untuk cara instalasi dan konfigurasi caranya sangat mudah
+```text
+http://localhost/kelasbimbel/
+```
 
-1. Kalian download atau clone repositori ini
-2. Selanjutnya kalian bisa buka file `functions.php` 
-3. Ubah isi dari variable `$base_url` dengan `http://localhost/namafolder/`
-4. Untuk `namafolder` silahkan kalian ganti sesuai nama folder dari aplikasi ini di komputer atau laptop kalian
-5. Untuk login kalian bisa register terlebih dahulu atau menggunakan username = `admin123` dan password `admin123`
+## Tujuan Proyek
 
-### Tentang Saya
-
-Fakhrul Fanani Nugroho siswa Kelas 12 Jurusan Teknik Komputer Informatika di SMK Negeri 1 Wanareja. https://www.instagram.com/nugrohospace/
+Proyek ini bertujuan menerapkan konsep perancangan dan pengelolaan basis data relasional ke dalam aplikasi berbasis web, termasuk penggunaan query SQL untuk menghubungkan, mengolah, dan menampilkan data sesuai kebutuhan operasional bimbingan belajar.
